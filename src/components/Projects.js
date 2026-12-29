@@ -8,7 +8,7 @@ function Head({ p }) {
   return (
     <div className="proj-head">
       <h3 id={p.name}><a href={p.url}>{p.name}</a></h3>
-      <p className="lead">{p.summary}</p>
+      <p className="lead">{p.plain}</p>
     </div>
   );
 }
@@ -16,14 +16,15 @@ function Head({ p }) {
 function Foot({ p }) {
   return (
     <div className="proj-foot">
-      <p>{p.detail}</p>
+      <p>{p.summary}</p>
       <p className="limit"><b>Where it stops.</b> {p.limit}</p>
     </div>
   );
 }
 
 function Unmerge() {
-  const [i, setI] = useState(0);
+  // The first screen already shows models[0], so start on the next one.
+  const [i, setI] = useState(1);
   const m = unmerge.models[i];
   const bars = [
     { label: 'Full copy as stored on Hugging Face', v: m.original, cls: '' },
@@ -51,7 +52,7 @@ function Unmerge() {
             </li>
           ))}
         </ul>
-        <p className="note">All three bars share one scale.</p>
+        <p className="note">All three bars share one scale. {unmerge.detail}</p>
       </div>
       <Foot p={unmerge} />
     </section>

@@ -42,6 +42,7 @@ export const labelTree = {
 export const toplabel = {
   name: 'toplabel',
   url: 'https://github.com/abishek-ctrl/toplabel',
+  plain: 'When a language model picks from a list, the usual shortcut can miss its own top choice. toplabel finds the real one, fast.',
   summary: 'Finds the label a language model really ranks first, without scoring every label.',
   detail: 'Picking the likeliest token at each step can miss the label the model ranks highest. toplabel searches the tree of labels and stops only when nothing unread can win.',
   // Percentage of texts where greedy decoding did not return the model's own top label.
@@ -63,6 +64,7 @@ export const toplabel = {
 export const gradtruth = {
   name: 'gradtruth',
   url: 'https://github.com/abishek-ctrl/gradtruth',
+  plain: 'Training can go wrong quietly: the model reads text it should never see, and the numbers still improve. gradtruth catches that.',
   summary: 'Reads the gradients of one training step to show which tokens a model is trained on, and which documents can see each other.',
   detail: 'Packing several documents into one training row is common. If the mask is wrong, documents read each other and the loss still goes down.',
   // Packed Qwen2.5-0.5B, plain model(**batch) call: every document can see all earlier ones.
@@ -77,6 +79,7 @@ export const gradtruth = {
 export const unmerge = {
   name: 'unmerge',
   url: 'https://github.com/abishek-ctrl/unmerge',
+  plain: 'Many AI models people share are full copies with only a small change inside. unmerge keeps just the change.',
   summary: 'Turns a merged LoRA model back into a tiny file, then rebuilds the full checkpoint bit for bit.',
   detail: 'One in four of the 209 fine-tunes I checked on Hugging Face were a public base model with a small LoRA merged in, stored as a full copy.',
   // Sizes in MB. smallestRival = best lossless alternative tested.
