@@ -96,7 +96,7 @@ function Toplabel() {
         <p>On {s.labels.toLocaleString('en-US')} job titles it takes <mark>{s.secondsExact} s</mark> a text. Scoring every label takes {s.secondsEveryLabel} s.</p>
       </Text>
       <div className="proj-viz">
-        <h4>How often greedy returned the wrong label</h4>
+        <h4>How often greedy missed the model’s own top label</h4>
         {models.map((model) => (
           <div key={model} className="modelblock">
             <p className="model">{model}</p>
