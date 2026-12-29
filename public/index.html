@@ -9,6 +9,22 @@
       name="description"
       content="Abishek M, Founding AI Engineer at KronosX AI Labs in Bengaluru. I build small, measured tools for machine learning: unmerge, gradtruth and toplabel, plus open-source contributions."
     />
+    <script>
+      // Light from 7:00 to 19:00 on the visitor's own clock, dark otherwise.
+      // It runs before the page draws, so there is no flash. ?look=day or ?look=night previews one.
+      (function () {
+        var forced = (window.location.search.match(/[?&]look=(day|night)\b/) || [])[1];
+        function apply() {
+          var hour = new Date().getHours();
+          var look = forced || (hour >= 7 && hour < 19 ? 'day' : 'night');
+          document.documentElement.setAttribute('data-look', look);
+          document.querySelector('meta[name="theme-color"]').content = look === 'day' ? '#c6d2d9' : '#0e2142';
+        }
+        apply();
+        setInterval(apply, 60000);
+        document.addEventListener('visibilitychange', apply);
+      })();
+    </script>
     <title>Abishek M, Founding AI Engineer</title>
   </head>
   <body>
