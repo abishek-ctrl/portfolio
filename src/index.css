@@ -69,13 +69,15 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
   font-size: var(--size); line-height: 0.92; letter-spacing: -0.025em;
   background: none; border: 0; padding: 0.04em 0.06em 0.02em; margin: 0;
   color: var(--ink); text-align: left;
-  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.07em; text-underline-offset: 0.06em;
 }
-.word:hover { text-decoration-color: var(--ink); }
+.word .t { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.06em; text-underline-offset: 0.07em; }
+.word:hover .t { text-decoration-color: var(--ink); }
+.word.static { cursor: default; display: inline-block; }
+.ghost { margin-top: 1rem; }
 .word .pct { font-family: var(--display); font-stretch: 100%; font-weight: 600; letter-spacing: 0; font-size: max(0.85rem, 0.13em); vertical-align: top; margin-left: 0.25em; position: relative; top: 0.25em; }
-.word[aria-pressed='true'] { text-decoration-color: var(--ink); text-decoration-thickness: 0.09em; }
+.word[aria-pressed='true'] .t { text-decoration-color: var(--ink); text-decoration-thickness: 0.08em; }
 .word.dim { color: var(--ink-faint); }
-.word.winner { background: var(--yellow); }
+.word.winner { background: var(--yellow); color: var(--ink); }
 .word.pop { animation: pop 0.28s ease-out; }
 @keyframes pop { from { transform: translateY(-0.12em); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .word.pop { animation: none; } }

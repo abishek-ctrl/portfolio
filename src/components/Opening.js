@@ -21,7 +21,7 @@ function Word({ node, state, onPick, lit, pop }) {
       aria-label={`${node.word}, ${percent(node.p)}`}
       onClick={onPick}
     >
-      {node.word}
+      <span className="t">{node.word}</span>
       <span className="pct" aria-hidden="true">{percent(node.p)}</span>
     </button>
   );
@@ -135,10 +135,14 @@ export default function Opening() {
             </div>
           )}
           {picked && first !== best[0] && (
-            <div className="row" aria-label="The winning path">
-              <p className="row-lead" style={{ margin: 0 }}>
-                The winner sits under {best[0].word}: <mark>{phrase(best)}</mark>
-              </p>
+            <div className="ghost">
+              <p className="row-lead">Under {best[0].word}, the real winner:</p>
+              <div className="row">
+                <span className="word static winner" style={{ '--k': sizeFor(best[1].p) }}>
+                  <span className="t">{best[1].word}</span>
+                  <span className="pct">{percent(best[1].p)}</span>
+                </span>
+              </div>
             </div>
           )}
         </div>
