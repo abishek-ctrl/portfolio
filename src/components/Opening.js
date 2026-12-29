@@ -8,7 +8,7 @@ const best = bestPath(labelTree);
 const phrase = (path) => path.map((n) => n.word).join(' ');
 
 // Word size follows probability, softened a little so small words stay readable.
-const sizeFor = (p) => (24 * Math.pow(p, 0.7)).toFixed(2);
+const sizeFor = (p) => (31 * Math.pow(p, 0.7)).toFixed(2);
 
 function Word({ node, state, onPick, lit, pop }) {
   const cls = ['word', state.dim ? 'dim' : '', lit ? 'winner' : '', pop ? 'pop' : ''].filter(Boolean).join(' ');
