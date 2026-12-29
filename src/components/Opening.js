@@ -30,6 +30,9 @@ export default function Opening() {
             <p className="role">{profile.role} at {profile.company}, {profile.location}.</p>
             <p className="hero-links">
               <a href="#projects">See the projects</a>
+              {profile.links.filter((l) => ['LinkedIn', 'GitHub'].includes(l.name)).map((l) => (
+                <a key={l.name} href={l.url}>{l.name}</a>
+              ))}
               <a href={`mailto:${profile.email}`}>Email me</a>
             </p>
           </div>
