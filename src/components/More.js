@@ -10,7 +10,7 @@ export function OpenSource() {
   return (
     <section className="block" id="open-source" aria-labelledby="oss-h">
       <div className="wrap">
-        <h2 id="oss-h" className="h2">{total} merged fixes in {openSource.length} other people’s projects</h2>
+        <h2 id="oss-h" className="h2">{total} merged pull requests in {openSource.length} open-source projects</h2>
         <div className="repos">
           {repos.map((r) => (
             <section key={r.repo} className="repo" aria-labelledby={`r-${r.repo}`}>
