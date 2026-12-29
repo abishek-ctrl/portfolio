@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { profile, labelTree } from '../data/content';
 import { greedyPath, bestPath, pathProbability, samePath, percent, sumText } from '../lib/tree';
 
@@ -27,7 +27,7 @@ function Word({ node, state, onPick, lit, pop }) {
   );
 }
 
-function Verdict({ picked, onReset }) {
+function Verdict({ picked, onReset, vref }) {
   const pickedP = pathProbability(picked);
   const foundBest = samePath(picked, best);
   const pickedGreedy = samePath(picked, greedy);
@@ -66,7 +66,7 @@ function Verdict({ picked, onReset }) {
     );
   }
   return (
-    <div className="verdict" role="status">
+    <div className="verdict" ref={vref}>
       <h2>{heading}</h2>
       {body}
       <button type="button" className="btn" onClick={onReset}>Play again</button>
@@ -78,9 +78,30 @@ export default function Opening() {
   const [first, setFirst] = useState(null);
   const [second, setSecond] = useState(null);
   const picked = first && second ? [first, second] : null;
+  const treeRef = useRef(null);
+  const rowRef = useRef(null);
+  const verdictRef = useRef(null);
+  const resetNext = useRef(false);
 
-  const reset = () => { setFirst(null); setSecond(null); };
+  const reset = () => { resetNext.current = true; setFirst(null); setSecond(null); };
   const pickFirst = (n) => { setFirst(n); setSecond(null); };
+
+  // After a pick, bring the new row or the verdict into view, only if it is off screen.
+  useEffect(() => {
+    if (resetNext.current) {
+      resetNext.current = false;
+      const w = treeRef.current && treeRef.current.querySelector('.word');
+      if (w) w.focus();
+      return;
+    }
+    const el = picked ? verdictRef.current : first ? rowRef.current : null;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    }
+  }, [first, second]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <header className="opening" id="top">
@@ -102,59 +123,63 @@ export default function Opening() {
           <p className="role">{profile.role} at {profile.company}, {profile.location}.</p>
         </div>
 
-        <div className="ask">
-          <p>A language model reads <q>{labelTree.message}</q> and picks a label one word at a time.</p>
-          <p>Which label does it rank first? Pick a word, then pick again.</p>
-        </div>
+        <p className="ask">
+          A language model reads <q>{labelTree.message}</q> and picks a label one word at a time.
+          Which label does it rank first? Pick a word, then pick again.
+        </p>
 
-        <div className="tree">
-          <p className="row-lead" id="tree-lead">The bigger the word, the likelier the step.</p>
-          <div className="row" role="group" aria-labelledby="tree-lead">
-            {labelTree.children.map((n) => (
-              <Word
-                key={n.word}
-                node={n}
-                state={{ chosen: first === n, dim: first && first !== n }}
-                lit={!!picked && n === best[0]}
-                onPick={() => pickFirst(n)}
-              />
-            ))}
-          </div>
-          {first && (
-            <div className="row" role="group" aria-label={`After ${first.word}`} key={first.word}>
-              {first.children.map((n) => (
+        <div className="stage">
+          <div className="tree" ref={treeRef}>
+            <p className="row-lead" id="tree-lead">
+              The bigger the word, the likelier the step. These numbers are a simplified example I made up, not output from a real model.{' '}
+              <a href="#toplabel">toplabel</a> runs this search on real models.
+            </p>
+            <div className="row" role="group" aria-labelledby="tree-lead">
+              {labelTree.children.map((n) => (
                 <Word
                   key={n.word}
                   node={n}
-                  pop
-                  state={{ chosen: second === n, dim: second && second !== n }}
-                  lit={!!picked && first === best[0] && n === best[1]}
-                  onPick={() => setSecond(n)}
+                  state={{ chosen: first === n, dim: first && first !== n }}
+                  lit={!!picked && n === best[0]}
+                  onPick={() => pickFirst(n)}
                 />
               ))}
             </div>
-          )}
-          {picked && first !== best[0] && (
-            <div className="ghost">
-              <p className="row-lead">Under {best[0].word}, the real winner:</p>
-              <div className="row">
-                <span className="word static winner" style={{ '--k': sizeFor(best[1].p) }}>
-                  <span className="t">{best[1].word}</span>
-                  <span className="pct">{percent(best[1].p)}</span>
-                </span>
+            {first && (
+              <div className="row" role="group" aria-label={`After ${first.word}`} key={first.word} ref={rowRef}>
+                {first.children.map((n) => (
+                  <Word
+                    key={n.word}
+                    node={n}
+                    pop
+                    state={{ chosen: second === n, dim: second && second !== n }}
+                    lit={!!picked && first === best[0] && n === best[1]}
+                    onPick={() => setSecond(n)}
+                  />
+                ))}
               </div>
+            )}
+          </div>
+
+          <div className="side">
+            <div className="slot" aria-live="polite">
+              {!first && <p className="hint">Start with the word you think the model puts first.</p>}
+              {first && !second && <p className="hint">Now pick the word that follows {first.word}.</p>}
+              {picked && <Verdict picked={picked} onReset={reset} vref={verdictRef} />}
             </div>
-          )}
+            {picked && first !== best[0] && (
+              <div className="ghost">
+                <p className="row-lead">Under {best[0].word}, the real winner:</p>
+                <div className="row">
+                  <span className="word static winner" style={{ '--k': sizeFor(best[1].p) }}>
+                    <span className="t">{best[1].word}</span>
+                    <span className="pct">{percent(best[1].p)}</span>
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-
-        {!first && <p className="hint">Start with the word you think the model puts first.</p>}
-        {first && !second && <p className="hint" aria-live="polite">Now pick the word that follows {first.word}.</p>}
-        {picked && <Verdict picked={picked} onReset={reset} />}
-
-        <p className="fineprint">
-          These numbers are a simplified example I made up, not output from a real model.{' '}
-          <a href="#toplabel">toplabel</a> runs this search on real models.
-        </p>
       </div>
     </header>
   );
