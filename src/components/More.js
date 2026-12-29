@@ -24,7 +24,7 @@ export function Experience() {
   return (
     <section className="block" id="experience" aria-labelledby="exp-h">
       <div className="wrap">
-        <h2 id="exp-h" className="h2">Where I have worked</h2>
+        <h2 id="exp-h" className="h2">Work and education</h2>
         <ol className="jobs">
           {experience.map((j) => (
             <li key={j.company}>
@@ -35,6 +35,10 @@ export function Experience() {
               </div>
             </li>
           ))}
+          <li>
+            <p className="when">{profile.education.school}</p>
+            <h3>{profile.education.degree}</h3>
+          </li>
         </ol>
         <h2 className="h3big">Smaller projects</h2>
         <ul className="others">
@@ -61,7 +65,6 @@ export function Contact() {
             <li key={l.name}><a href={l.url}>{l.name}</a></li>
           ))}
         </ul>
-        <p className="end">I work in {profile.location}. I did my {profile.education.degree} at {profile.education.school}.</p>
       </div>
     </footer>
   );

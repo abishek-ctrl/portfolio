@@ -190,7 +190,6 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .contact .mail { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.5rem, 6.2vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .contact .mail a { text-decoration-color: var(--yellow); text-decoration-thickness: 0.1em; }
 .contact .links { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.6rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
-.contact .end { margin-top: 1.8rem; color: #b8c6d8; font-size: 0.95rem; }
 
 /* wide screens: tree on the left, verdict beside it, all in one view */
 @media (min-width: 960px) {
