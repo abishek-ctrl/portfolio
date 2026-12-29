@@ -84,7 +84,7 @@ function Gradtruth() {
         <div className="gridwrap">
           <div className="grid" role="img" aria-label={label} style={{ '--n': n }}>{cells}</div>
           <div className="gridside" aria-live="polite">
-            <p>Each row is a document reading. Each column is a document it can see. A dark cell means it sees one it should not.</p>
+            <p>Each row is a document reading. Each column is a document it can see. Cells like this <span className="cell leak key" role="img" aria-label="filled square" /> mean it sees one it should not.</p>
             <p className="bignum">{fixed ? <><mark>0</mark> of {g.pairs} leak</> : <>{g.leakingPairs} of {g.pairs} leak</>}</p>
             <p>Loss on the packed batch: {fixed ? <mark>{g.lossApart}</mark> : g.lossPacked}</p>
           </div>
