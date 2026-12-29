@@ -1,0 +1,157 @@
+import React, { useState } from 'react';
+import { profile, labelTree } from '../data/content';
+import { greedyPath, bestPath, pathProbability, samePath, percent, sumText } from '../lib/tree';
+
+const greedy = greedyPath(labelTree);
+const best = bestPath(labelTree);
+
+const phrase = (path) => path.map((n) => n.word).join(' ');
+
+// Word size follows probability, softened a little so small words stay readable.
+const sizeFor = (p) => (24 * Math.pow(p, 0.7)).toFixed(2);
+
+function Word({ node, state, onPick, lit, pop }) {
+  const cls = ['word', state.dim ? 'dim' : '', lit ? 'winner' : '', pop ? 'pop' : ''].filter(Boolean).join(' ');
+  return (
+    <button
+      type="button"
+      className={cls}
+      style={{ '--k': sizeFor(node.p) }}
+      aria-pressed={state.chosen}
+      aria-label={`${node.word}, ${percent(node.p)}`}
+      onClick={onPick}
+    >
+      {node.word}
+      <span className="pct" aria-hidden="true">{percent(node.p)}</span>
+    </button>
+  );
+}
+
+function Verdict({ picked, onReset }) {
+  const pickedP = pathProbability(picked);
+  const foundBest = samePath(picked, best);
+  const pickedGreedy = samePath(picked, greedy);
+  let heading;
+  let body;
+  if (foundBest) {
+    heading = <>You found it: <mark>{phrase(best)}</mark>.</>;
+    body = (
+      <>
+        <p>It is the model’s top answer: <span className="sum">{sumText(best)}</span>.</p>
+        <p>
+          Picking the likeliest step each time would have given you {phrase(greedy)}, at{' '}
+          <span className="sum">{sumText(greedy)}</span>. At the first step {greedy[0].word} ({percent(greedy[0].p)})
+          beats {best[0].word} ({percent(best[0].p)}), so greedy never looks under {best[0].word}.
+        </p>
+      </>
+    );
+  } else if (pickedGreedy) {
+    heading = <>Greedy ends on {phrase(greedy)}, and that is wrong.</>;
+    body = (
+      <>
+        <p>You took the likeliest step each time: <span className="sum">{sumText(greedy)}</span>.</p>
+        <p>
+          The model’s real top answer is <mark>{phrase(best)}</mark>, at <span className="sum">{sumText(best)}</span>.
+          {' '}{greedy[0].word} won the first step, but {best[0].word} has the stronger finish.
+        </p>
+      </>
+    );
+  } else {
+    heading = <>You picked {phrase(picked)}, at {percent(pickedP)}.</>;
+    body = (
+      <>
+        <p>That is <span className="sum">{sumText(picked)}</span>. The model’s top answer is <mark>{phrase(best)}</mark>: <span className="sum">{sumText(best)}</span>.</p>
+        <p>Always taking the likeliest step gives {phrase(greedy)}, at <span className="sum">{sumText(greedy)}</span>.</p>
+      </>
+    );
+  }
+  return (
+    <div className="verdict" role="status">
+      <h2>{heading}</h2>
+      {body}
+      <button type="button" className="btn" onClick={onReset}>Play again</button>
+    </div>
+  );
+}
+
+export default function Opening() {
+  const [first, setFirst] = useState(null);
+  const [second, setSecond] = useState(null);
+  const picked = first && second ? [first, second] : null;
+
+  const reset = () => { setFirst(null); setSecond(null); };
+  const pickFirst = (n) => { setFirst(n); setSecond(null); };
+
+  return (
+    <header className="opening" id="top">
+      <div className="wrap">
+        <div className="bar">
+          <a href="#top" className="name-link">{profile.name}</a>
+          <nav aria-label="Sections">
+            <ul>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#open-source">Open source</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div className="intro">
+          <h1>{profile.name} builds small, measured tools for machine learning.</h1>
+          <p className="role">{profile.role} at {profile.company}, {profile.location}.</p>
+        </div>
+
+        <div className="ask">
+          <p>A language model reads <q>{labelTree.message}</q> and picks a label one word at a time.</p>
+          <p>Which label does it rank first? Pick a word, then pick again.</p>
+        </div>
+
+        <div className="tree">
+          <p className="row-lead" id="tree-lead">The bigger the word, the likelier the step.</p>
+          <div className="row" role="group" aria-labelledby="tree-lead">
+            {labelTree.children.map((n) => (
+              <Word
+                key={n.word}
+                node={n}
+                state={{ chosen: first === n, dim: first && first !== n }}
+                lit={!!picked && n === best[0]}
+                onPick={() => pickFirst(n)}
+              />
+            ))}
+          </div>
+          {first && (
+            <div className="row" role="group" aria-label={`After ${first.word}`} key={first.word}>
+              {first.children.map((n) => (
+                <Word
+                  key={n.word}
+                  node={n}
+                  pop
+                  state={{ chosen: second === n, dim: second && second !== n }}
+                  lit={!!picked && first === best[0] && n === best[1]}
+                  onPick={() => setSecond(n)}
+                />
+              ))}
+            </div>
+          )}
+          {picked && first !== best[0] && (
+            <div className="row" aria-label="The winning path">
+              <p className="row-lead" style={{ margin: 0 }}>
+                The winner sits under {best[0].word}: <mark>{phrase(best)}</mark>
+              </p>
+            </div>
+          )}
+        </div>
+
+        {!first && <p className="hint">Start with the word you think the model puts first.</p>}
+        {first && !second && <p className="hint" aria-live="polite">Now pick the word that follows {first.word}.</p>}
+        {picked && <Verdict picked={picked} onReset={reset} />}
+
+        <p className="fineprint">
+          These numbers are a simplified example I made up, not output from a real model.{' '}
+          <a href="#toplabel">toplabel</a> runs this search on real models.
+        </p>
+      </div>
+    </header>
+  );
+}
