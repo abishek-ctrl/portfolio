@@ -150,7 +150,7 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .bar-val { grid-row: 1; grid-column: 2; font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
 .note { font-size: 0.95rem; color: var(--ink-soft); margin-top: 0.8rem; }
 .model { font-family: var(--display); font-weight: 700; margin-top: 0.6rem; }
-.modelblock + .modelblock { margin-top: 0.8rem; }
+@media (max-width: 699px) { .modelblock + .modelblock { margin-top: 0.8rem; } }
 
 .gridwrap { display: grid; gap: 1.2rem; }
 @media (min-width: 700px) { .gridwrap { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; } .gridside { grid-template-columns: 1fr !important; } }
