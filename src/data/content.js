@@ -1,5 +1,4 @@
 // All page content lives here. Numbers come from the project READMEs and the GitHub API.
-import openSourceData from './openSource.json';
 
 export const profile = {
   name: 'Abishek M',
@@ -91,8 +90,19 @@ export const unmerge = {
   limit: 'It needs the exact base model, and full fine-tunes gain nothing.',
 };
 
-// Merged pull requests to other people's projects, checked on 2026-12-29.
-export const openSource = openSourceData;
+// Projects with at least one merged pull request, checked on 2026-12-29.
+// Just the names and what each one is: no counts, dates or pull request titles.
+export const openSource = [
+  { name: 'chunkhound', url: 'https://github.com/chunkhound/chunkhound', about: 'code search and research' },
+  { name: 'Rankify', url: 'https://github.com/DataScienceUIBK/Rankify', about: 'retrieval, reranking and RAG' },
+  { name: 'datasketch', url: 'https://github.com/ekzhu/datasketch', about: 'MinHash, LSH and HNSW' },
+  { name: 'GraphRAG-SDK', url: 'https://github.com/FalkorDB/GraphRAG-SDK', about: 'RAG on knowledge graphs' },
+  { name: 'PixelRAG', url: 'https://github.com/StarTrail-org/PixelRAG', about: 'search over page images' },
+  { name: 'evalscope', url: 'https://github.com/modelscope/evalscope', about: 'large model evaluation' },
+  { name: 'bm25s', url: 'https://github.com/xhluca/bm25s', about: 'fast BM25 search' },
+  { name: 'notion-sdk-py', url: 'https://github.com/ramnes/notion-sdk-py', about: 'Notion API client for Python' },
+  { name: 'simplemind', url: 'https://github.com/kennethreitz/simplemind', about: 'Python client for AI providers' },
+];
 
 export const experience = [
   {

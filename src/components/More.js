@@ -1,31 +1,20 @@
 import React from 'react';
 import { profile, openSource, experience, otherProjects } from '../data/content';
 
-const fmtDate = (iso) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-
 export function OpenSource() {
-  const total = openSource.reduce((sum, r) => sum + r.prs.length, 0);
-  const repos = [...openSource].sort((a, b) => b.prs.length - a.prs.length);
   return (
     <section className="block" id="open-source" aria-labelledby="oss-h">
       <div className="wrap">
-        <h2 id="oss-h" className="h2">{total} merged pull requests in {openSource.length} open-source projects</h2>
-        <div className="repos">
-          {repos.map((r) => (
-            <section key={r.repo} className="repo" aria-labelledby={`r-${r.repo}`}>
-              <h3 id={`r-${r.repo}`}><a href={r.url}>{r.repo}</a> <span className="count">{r.prs.length} merged</span></h3>
-              <ul>
-                {r.prs.map((pr) => (
-                  <li key={pr.url}>
-                    <a href={pr.url}>{pr.title}</a>
-                    <span className="when">{fmtDate(pr.merged)}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+        <h2 id="oss-h" className="h2">I also contribute to open-source projects</h2>
+        <p className="sub">Code I have had merged into other people’s work.</p>
+        <ul className="oss">
+          {openSource.map((r) => (
+            <li key={r.name}>
+              <a href={r.url}>{r.name}</a>
+              <span>{r.about}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

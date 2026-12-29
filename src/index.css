@@ -136,13 +136,12 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .gridside .bignum { margin-bottom: 0; }
 
 /* open source */
-.repos { columns: 2 22rem; column-gap: clamp(1.5rem, 5vw, 4rem); }
-.repo { break-inside: avoid; margin-bottom: 2.2rem; }
-.repo h3 { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
-.repo .count { font-family: var(--display); font-weight: 600; font-stretch: 100%; font-size: 1rem; color: var(--ink-soft); margin-left: 0.4rem; white-space: nowrap; }
-.repo li { padding-block: 0.55rem; border-top: 1px solid #aebccb; line-height: 1.4; overflow-wrap: anywhere; }
-.repo li:first-child { margin-top: 0.5rem; }
-.repo .when, .jobs .when { display: block; font-size: 0.95rem; color: var(--ink-soft); }
+.sub { max-width: 36rem; color: var(--ink-soft); margin-top: -1.8rem; margin-bottom: 2.2rem; }
+.oss { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; }
+.oss li { display: flex; flex-direction: column; }
+.oss a { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.05; letter-spacing: -0.02em; }
+.oss span { color: var(--ink-soft); font-size: 0.95rem; }
+.jobs .when { display: block; font-size: 0.95rem; color: var(--ink-soft); }
 
 /* experience */
 .jobs li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 0.5rem 2rem; padding-block: 1.4rem; border-top: 1px solid #aebccb; }
