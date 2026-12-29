@@ -130,3 +130,32 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .gridside { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.4rem 1.5rem; }
 .gridside > p:first-child { grid-column: 1 / -1; max-width: 34rem; }
 .gridside .bignum { margin-bottom: 0; }
+
+/* open source */
+.repos { columns: 2 22rem; column-gap: clamp(1.5rem, 5vw, 4rem); }
+.repo { break-inside: avoid; margin-bottom: 2.2rem; }
+.repo h3 { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+.repo .count { font-family: var(--display); font-weight: 600; font-stretch: 100%; font-size: 1rem; color: var(--ink-soft); margin-left: 0.4rem; white-space: nowrap; }
+.repo li { padding-block: 0.55rem; border-top: 1px solid #aebccb; line-height: 1.4; overflow-wrap: anywhere; }
+.repo li:first-child { margin-top: 0.5rem; }
+.repo .when, .jobs .when { display: block; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* experience */
+.jobs li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 0.5rem 2rem; padding-block: 1.4rem; border-top: 1px solid #aebccb; }
+.jobs li:last-child { border-bottom: 1px solid #aebccb; }
+.jobs h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.jobs p { max-width: 42rem; }
+.jobs .when { padding-top: 0.2rem; }
+@media (max-width: 640px) { .jobs li { grid-template-columns: minmax(0, 1fr); } }
+.h3big { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin: clamp(3rem, 6vw, 4.5rem) 0 1.2rem; letter-spacing: -0.015em; }
+.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem 2.5rem; }
+.others a { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+.others p { color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
+
+/* contact */
+.contact { background: var(--ink); color: var(--paper); border-top: 0; }
+.contact :focus-visible { outline-color: var(--paper); }
+.contact .mail { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.5rem, 6.2vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.contact .mail a { text-decoration-color: var(--yellow); text-decoration-thickness: 0.1em; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.6rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+.contact .end { margin-top: 3rem; color: #b8c6d8; font-size: 0.95rem; }
