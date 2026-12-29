@@ -65,7 +65,7 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .row + .row { margin-top: 0.15em; }
 .row-lead { font-family: var(--display); font-size: 1rem; line-height: 1.4; color: var(--ink-soft); margin: 0 0 0.3rem; max-width: 46rem; }
 .word {
-  --size: clamp(1.5rem, calc(var(--k) * var(--sc) * 1vw), calc(var(--k) * var(--sc) * 12.8px));
+  --size: clamp(1.5rem, min(calc(var(--k) * var(--sc) * 1vw), calc((100vw - 2 * var(--gutter)) / (var(--len) * 0.52))), calc(var(--k) * var(--sc) * 12.8px));
   font-family: var(--display); font-weight: 800; font-stretch: 78%;
   font-size: var(--size); line-height: 0.92; letter-spacing: -0.025em;
   background: none; border: 0; padding: 0.04em 0.06em 0.02em; margin: 0;

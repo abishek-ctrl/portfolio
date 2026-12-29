@@ -5,6 +5,7 @@ import { greedyPath, bestPath, pathProbability, samePath, percent, sumText } fro
 const greedy = greedyPath(labelTree);
 const best = bestPath(labelTree);
 
+const longest = (word) => Math.max(...word.split(' ').map((x) => x.length));
 const phrase = (path) => path.map((n) => n.word).join(' ');
 
 // Word size follows probability, softened a little so small words stay readable.
@@ -16,7 +17,7 @@ function Word({ node, state, onPick, lit, pop }) {
     <button
       type="button"
       className={cls}
-      style={{ '--k': sizeFor(node.p) }}
+      style={{ '--k': sizeFor(node.p), '--len': longest(node.word) }}
       aria-pressed={state.chosen}
       aria-label={`${node.word}, ${percent(node.p)}`}
       onClick={onPick}
@@ -95,12 +96,21 @@ export default function Opening() {
       return;
     }
     const el = picked ? verdictRef.current : first ? rowRef.current : null;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) {
+    if (!el) return undefined;
+    const bringIntoView = () => {
+      const r = el.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return;
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-    }
+      const room = window.innerHeight - 16;
+      const top = r.height > room || r.top < 0
+        ? window.scrollY + r.top - 16
+        : window.scrollY + r.bottom - room;
+      window.scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+    };
+    const t1 = window.requestAnimationFrame(bringIntoView);
+    // The browser may also scroll to the focused word; check again once that has settled.
+    const t2 = window.setTimeout(bringIntoView, 400);
+    return () => { window.cancelAnimationFrame(t1); window.clearTimeout(t2); };
   }, [first, second]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -171,7 +181,7 @@ export default function Opening() {
               <div className="ghost">
                 <p className="row-lead">Under {best[0].word}, the real winner:</p>
                 <div className="row">
-                  <span className="word static winner" style={{ '--k': sizeFor(best[1].p) }}>
+                  <span className="word static winner" style={{ '--k': sizeFor(best[1].p), '--len': longest(best[1].word) }}>
                     <span className="t">{best[1].word}</span>
                     <span className="pct">{percent(best[1].p)}</span>
                   </span>
