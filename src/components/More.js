@@ -5,8 +5,8 @@ export function OpenSource() {
   return (
     <section className="block" id="open-source" aria-labelledby="oss-h">
       <div className="wrap">
-        <h2 id="oss-h" className="h2">I also contribute to open-source projects</h2>
-        <p className="sub">Code I have had merged into other people’s work.</p>
+        <h2 id="oss-h" className="h2">Open-source contributions</h2>
+        <p className="sub">I contribute to the tools behind AI search, retrieval and model evaluation.</p>
         <ul className="oss">
           {openSource.map((r) => (
             <li key={r.name}>
@@ -37,10 +37,13 @@ export function Experience() {
           ))}
           <li>
             <p className="when">{profile.education.dates}<br />Bhopal</p>
-            <h3>{profile.education.degree}, {profile.education.school}</h3>
+            <div>
+              <h3>{profile.education.degree}, {profile.education.school}</h3>
+              <p>{profile.education.description}</p>
+            </div>
           </li>
         </ol>
-        <h2 className="h3big">Smaller projects</h2>
+        <h2 className="h3big">More projects</h2>
         <ul className="others">
           {otherProjects.map((p) => (
             <li key={p.name}>

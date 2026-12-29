@@ -6,7 +6,7 @@ export const profile = {
   role: 'Founding AI Engineer',
   company: 'KronosX AI Labs',
   location: 'Bengaluru, India',
-  education: { degree: 'Integrated M.Tech in Artificial Intelligence', school: 'VIT Bhopal', dates: '2020 to 2025' },
+  education: { degree: 'Integrated M.Tech in Artificial Intelligence', school: 'VIT Bhopal', dates: '2020 to 2025', description: "A five-year programme that combines bachelor's and master's study, focused on AI. I did both internships above while studying." },
   email: 'amabishek02@gmail.com',
   links: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/abishekcodes' },
