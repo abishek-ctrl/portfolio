@@ -33,8 +33,9 @@ body {
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 0.18em; }
+.bar a, .skip { text-decoration-line: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow); }
 button { font: inherit; color: inherit; cursor: pointer; }
 mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
