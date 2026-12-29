@@ -187,7 +187,7 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 /* contact */
 .contact { background: var(--ink); color: var(--paper); border-top: 0; }
 .contact :focus-visible { outline-color: var(--paper); }
-.contact .mail { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.5rem, 6.2vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.contact .mail { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.2; overflow-wrap: anywhere; }
 .contact .mail a { text-decoration-color: var(--yellow); text-decoration-thickness: 0.1em; }
 .contact .links { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.6rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
 
