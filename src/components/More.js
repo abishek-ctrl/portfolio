@@ -61,7 +61,7 @@ export function Contact() {
             <li key={l.name}><a href={l.url}>{l.name}</a></li>
           ))}
         </ul>
-        <p className="end">{profile.education}. {profile.location}.</p>
+        <p className="end">I work in {profile.location}. I did my {profile.education.degree} at {profile.education.school}.</p>
       </div>
     </footer>
   );

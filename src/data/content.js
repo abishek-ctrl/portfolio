@@ -6,7 +6,7 @@ export const profile = {
   role: 'AI Engineer',
   company: 'KronosX AI Labs',
   location: 'Bengaluru, India',
-  education: 'Integrated M.Tech in Artificial Intelligence',
+  education: { degree: 'Integrated M.Tech in Artificial Intelligence', school: 'VIT Bhopal' },
   email: 'amabishek02@gmail.com',
   links: [
     { name: 'GitHub', url: 'https://github.com/abishek-ctrl' },
