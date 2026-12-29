@@ -54,7 +54,7 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 /* opening */
 .opening { padding-bottom: clamp(2rem, 5vw, 4rem); }
 .hero { display: grid; gap: clamp(1.4rem, 4vw, 2.5rem); padding-top: clamp(0.5rem, 3vh, 2.5rem); }
-.hero h1 { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: min(clamp(3.4rem, 19vw, 16rem), 30vh); line-height: 0.86; letter-spacing: -0.035em; margin-left: -0.04em; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: min(clamp(3.4rem, 22vw, 16rem), 30vh); line-height: 0.86; letter-spacing: -0.035em; margin-left: -0.04em; }
 .sentence { font-family: var(--display); font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.2; margin-top: clamp(0.8rem, 2vw, 1.4rem); max-width: 26ch; }
 .hero .role { margin-top: 0.5rem; color: var(--ink-soft); font-size: 1rem; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 1rem; font-family: var(--display); font-weight: 700; }
@@ -206,4 +206,15 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
   .row-lead { font-size: 0.9rem; line-height: 1.35; }
   .verdict p { margin-top: 0.3rem; font-size: 1rem; line-height: 1.45; }
   .slot { min-height: 13rem; }
+}
+
+@media (max-width: 600px) {
+  .bar .name-link { display: none; }
+  .bar { padding-block: 0.6rem; }
+  .bar nav ul { gap: 0.1rem 1rem; font-size: 0.95rem; }
+  .hero { gap: 1rem; padding-top: 0; }
+  .sentence { font-size: 1.15rem; margin-top: 0.5rem; }
+  .hero .role { font-size: 0.95rem; margin-top: 0.3rem; }
+  .hero-links { margin-top: 0.6rem; }
+  .size figcaption { margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.4; }
 }
