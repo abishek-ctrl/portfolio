@@ -1,15 +1,24 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.f481dc4e.css",
-    "main.js": "/portfolio/static/js/main.49bf65bf.js",
-    "static/js/453.ad7768ec.chunk.js": "/portfolio/static/js/453.ad7768ec.chunk.js",
+    "main.css": "/portfolio/static/css/main.df85a8d9.css",
+    "main.js": "/portfolio/static/js/main.68361964.js",
+    "static/media/bricolage-grotesque-latin-wdth-normal.woff2": "/portfolio/static/media/bricolage-grotesque-latin-wdth-normal.782a7b71424ca9d853c7.woff2",
+    "static/media/source-serif-4-latin-wght-normal.woff2": "/portfolio/static/media/source-serif-4-latin-wght-normal.1a515a3d2e620c1ed7b9.woff2",
+    "static/media/source-serif-4-latin-ext-wght-normal.woff2": "/portfolio/static/media/source-serif-4-latin-ext-wght-normal.e5bedb77c18c9b28d14d.woff2",
+    "static/media/source-serif-4-cyrillic-wght-normal.woff2": "/portfolio/static/media/source-serif-4-cyrillic-wght-normal.afd4cbaa47720ecdea28.woff2",
+    "static/media/bricolage-grotesque-latin-ext-wdth-normal.woff2": "/portfolio/static/media/bricolage-grotesque-latin-ext-wdth-normal.3371d0e1d4e884bad7be.woff2",
+    "static/media/source-serif-4-greek-wght-normal.woff2": "/portfolio/static/media/source-serif-4-greek-wght-normal.867bcdbfe7b2a18b1e06.woff2",
+    "static/media/source-serif-4-cyrillic-ext-wght-normal.woff2": "/portfolio/static/media/source-serif-4-cyrillic-ext-wght-normal.9bc40a5827b5e4c04b5f.woff2",
+    "static/media/source-serif-4-extra-wght-normal.woff2": "/portfolio/static/media/source-serif-4-extra-wght-normal.04c2dc813785716bffa0.woff2",
+    "static/media/bricolage-grotesque-vietnamese-wdth-normal.woff2": "/portfolio/static/media/bricolage-grotesque-vietnamese-wdth-normal.3baf867dcbe3a8a6fdc7.woff2",
+    "static/media/source-serif-4-vietnamese-wght-normal.woff2": "/portfolio/static/media/source-serif-4-vietnamese-wght-normal.ae4f9d0a74b094ef4c28.woff2",
+    "static/media/bricolage-grotesque-extra-wdth-normal.woff2": "/portfolio/static/media/bricolage-grotesque-extra-wdth-normal.bb0b2594fc567e0fe75f.woff2",
     "index.html": "/portfolio/index.html",
-    "main.f481dc4e.css.map": "/portfolio/static/css/main.f481dc4e.css.map",
-    "main.49bf65bf.js.map": "/portfolio/static/js/main.49bf65bf.js.map",
-    "453.ad7768ec.chunk.js.map": "/portfolio/static/js/453.ad7768ec.chunk.js.map"
+    "main.df85a8d9.css.map": "/portfolio/static/css/main.df85a8d9.css.map",
+    "main.68361964.js.map": "/portfolio/static/js/main.68361964.js.map"
   },
   "entrypoints": [
-    "static/css/main.f481dc4e.css",
-    "static/js/main.49bf65bf.js"
+    "static/css/main.df85a8d9.css",
+    "static/js/main.68361964.js"
   ]
 }
