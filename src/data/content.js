@@ -3,14 +3,14 @@
 export const profile = {
   name: 'Abishek M',
   initials: 'AM',
-  role: 'AI Engineer',
+  role: 'Founding AI Engineer',
   company: 'KronosX AI Labs',
   location: 'Bengaluru, India',
-  education: { degree: 'Integrated M.Tech in Artificial Intelligence', school: 'VIT Bhopal' },
+  education: { degree: 'Integrated M.Tech in Artificial Intelligence', school: 'VIT Bhopal', dates: '2020 to 2025' },
   email: 'amabishek02@gmail.com',
   links: [
-    { name: 'GitHub', url: 'https://github.com/abishek-ctrl' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/abishekcodes' },
+    { name: 'GitHub', url: 'https://github.com/abishek-ctrl' },
     { name: 'Hugging Face', url: 'https://huggingface.co/abishekcodes' },
     { name: 'Kaggle', url: 'https://www.kaggle.com/abishekak' },
   ],

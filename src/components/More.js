@@ -36,8 +36,8 @@ export function Experience() {
             </li>
           ))}
           <li>
-            <p className="when">{profile.education.school}</p>
-            <h3>{profile.education.degree}</h3>
+            <p className="when">{profile.education.dates}<br />Bhopal</p>
+            <h3>{profile.education.degree}, {profile.education.school}</h3>
           </li>
         </ol>
         <h2 className="h3big">Smaller projects</h2>
