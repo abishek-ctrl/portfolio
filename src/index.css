@@ -5,11 +5,11 @@
 @tailwind utilities;
 
 :root {
-  --paper: #e6edf1;
-  --paper-deep: #d5e0e7;
+  --paper: #c6d2d9;
+  --paper-deep: #b1c0ca;
   --ink: #0e2142;
-  --ink-soft: #3a4c69;
-  --ink-faint: #566783;
+  --ink-soft: #2f405c;
+  --ink-faint: #42536f;
   --yellow: #ffe600;
   --display: 'Bricolage Grotesque Variable', 'Arial Narrow', Arial, sans-serif;
   --text: 'Source Serif 4 Variable', Georgia, serif;
@@ -157,7 +157,7 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .models { display: grid; gap: 0.2rem 2rem; }
 @media (min-width: 700px) { .models { grid-template-columns: 1fr 1fr; } }
 .grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; width: 100%; max-width: 26rem; aspect-ratio: 1; }
-.cell { background: var(--paper); border: 1px solid #aebccb; }
+.cell { background: var(--paper); border: 1px solid #8fa1b0; }
 .cell.future { background: var(--paper-deep); border-color: var(--paper-deep); }
 .cell.leak { background: var(--ink); border-color: var(--ink); }
 .gridside { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.4rem 1.5rem; }
@@ -173,8 +173,8 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 0.18em; box-deco
 .jobs .when { display: block; font-size: 0.95rem; color: var(--ink-soft); }
 
 /* experience */
-.jobs li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 0.5rem 2rem; padding-block: 1rem; border-top: 1px solid #aebccb; }
-.jobs li:last-child { border-bottom: 1px solid #aebccb; }
+.jobs li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 0.5rem 2rem; padding-block: 1rem; border-top: 1px solid #8fa1b0; }
+.jobs li:last-child { border-bottom: 1px solid #8fa1b0; }
 .jobs h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
 .jobs p { max-width: 56rem; }
 .jobs .when { padding-top: 0.2rem; }
