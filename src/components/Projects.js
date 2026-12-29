@@ -1,15 +1,22 @@
 import React, { useState } from 'react';
 import { unmerge, gradtruth, toplabel } from '../data/content';
+import Game from './Game';
 
 const mb = (n) => `${n.toLocaleString('en-US', { maximumFractionDigits: 1 })} MB`;
 
-function Text({ p, children }) {
+function Head({ p }) {
   return (
-    <div className="proj-text">
+    <div className="proj-head">
       <h3 id={p.name}><a href={p.url}>{p.name}</a></h3>
       <p className="lead">{p.summary}</p>
+    </div>
+  );
+}
+
+function Foot({ p }) {
+  return (
+    <div className="proj-foot">
       <p>{p.detail}</p>
-      {children}
       <p className="limit"><b>Where it stops.</b> {p.limit}</p>
     </div>
   );
@@ -25,7 +32,7 @@ function Unmerge() {
   ];
   return (
     <section className="proj" aria-labelledby="unmerge">
-      <Text p={unmerge} />
+      <Head p={unmerge} />
       <div className="proj-viz">
         <div role="group" aria-label="Pick a merged model" className="pick">
           {unmerge.models.map((x, k) => (
@@ -44,8 +51,9 @@ function Unmerge() {
             </li>
           ))}
         </ul>
-        <p className="note">All three bars share one scale, so the smallest is drawn as small as it really is.</p>
+        <p className="note">All three bars share one scale.</p>
       </div>
+      <Foot p={unmerge} />
     </section>
   );
 }
@@ -66,9 +74,7 @@ function Gradtruth() {
     : `A ${n} by ${n} grid of documents. ${g.leakingPairs} of ${g.pairs} ordered pairs leak: each document can read every earlier one.`;
   return (
     <section className="proj flip" aria-labelledby="gradtruth">
-      <Text p={gradtruth}>
-        <p>In {gradtruth.families.leaking} of the {gradtruth.families.tested} model families I tested, the plain call leaks. It caught {gradtruth.bugsCaught.caught} of {gradtruth.bugsCaught.total} planted bugs and flagged none of {gradtruth.healthy.total} healthy runs.</p>
-      </Text>
+      <Head p={gradtruth} />
       <div className="proj-viz">
         <div role="group" aria-label="Choose the setup" className="pick row2">
           <button type="button" aria-pressed={!fixed} onClick={() => setFixed(false)}>Plain model call</button>
@@ -82,8 +88,27 @@ function Gradtruth() {
             <p>Loss on the packed batch: {fixed ? <mark>{g.lossApart}</mark> : g.lossPacked}</p>
           </div>
         </div>
+        <p className="note">In {gradtruth.families.leaking} of the {gradtruth.families.tested} model families I tested, the plain call leaks. It caught {gradtruth.bugsCaught.caught} of {gradtruth.bugsCaught.total} planted bugs and flagged none of {gradtruth.healthy.total} healthy runs.</p>
       </div>
+      <Foot p={gradtruth} />
     </section>
+  );
+}
+
+function TimeBars({ s }) {
+  return (
+    <ul className="bars">
+      <li>
+        <span className="bar-label">toplabel, exact</span>
+        <span className="track" aria-hidden="true"><span className="fill hot" style={{ width: `max(3px, ${(s.secondsExact / s.secondsEveryLabel) * 100}%)` }} /></span>
+        <span className="bar-val">{s.secondsExact} s</span>
+      </li>
+      <li>
+        <span className="bar-label">Scoring every label</span>
+        <span className="track" aria-hidden="true"><span className="fill" style={{ width: '100%' }} /></span>
+        <span className="bar-val">{s.secondsEveryLabel} s</span>
+      </li>
+    </ul>
   );
 }
 
@@ -92,11 +117,13 @@ function Toplabel() {
   const s = toplabel.speed;
   return (
     <section className="proj" aria-labelledby="toplabel">
-      <Text p={toplabel}>
-        <p>On {s.labels.toLocaleString('en-US')} job titles it takes <mark>{s.secondsExact} s</mark> a text. Scoring every label takes {s.secondsEveryLabel} s.</p>
-      </Text>
+      <Head p={toplabel} />
       <div className="proj-viz">
+        <p className="bignum"><mark>{s.secondsExact} s</mark> a text, not {s.secondsEveryLabel} s</p>
+        <h4>Time per text, {s.labels.toLocaleString('en-US')} labels</h4>
+        <TimeBars s={s} />
         <h4>How often greedy missed the model’s own top label</h4>
+        <div className="models">
         {models.map((model) => (
           <div key={model} className="modelblock">
             <p className="model">{model}</p>
@@ -111,20 +138,10 @@ function Toplabel() {
             </ul>
           </div>
         ))}
-        <h4>Time per text, {s.labels.toLocaleString('en-US')} labels</h4>
-        <ul className="bars">
-          <li>
-            <span className="bar-label">toplabel, exact</span>
-            <span className="track" aria-hidden="true"><span className="fill hot" style={{ width: `max(3px, ${(s.secondsExact / s.secondsEveryLabel) * 100}%)` }} /></span>
-            <span className="bar-val">{s.secondsExact} s</span>
-          </li>
-          <li>
-            <span className="bar-label">Scoring every label</span>
-            <span className="track" aria-hidden="true"><span className="fill" style={{ width: '100%' }} /></span>
-            <span className="bar-val">{s.secondsEveryLabel} s</span>
-          </li>
-        </ul>
+        </div>
       </div>
+      <Foot p={toplabel} />
+      <div className="proj-wide"><Game /></div>
     </section>
   );
 }
@@ -133,7 +150,7 @@ export default function Projects() {
   return (
     <section className="block" id="projects" aria-labelledby="projects-h">
       <div className="wrap">
-        <h2 id="projects-h" className="h2">Three tools I built, and where each one stops</h2>
+        <h2 id="projects-h" className="h2">Three tools I built</h2>
         <Unmerge />
         <Gradtruth />
         <Toplabel />
