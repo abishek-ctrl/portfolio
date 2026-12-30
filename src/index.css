@@ -201,7 +201,7 @@ mark { background: var(--yellow); color: var(--on-yellow); padding: 0 0.18em; bo
 .jobs .when { padding-top: 0.2rem; }
 @media (max-width: 640px) { .jobs li { grid-template-columns: minmax(0, 1fr); } }
 .h3big { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin: clamp(2rem, 5vw, 3rem) 0 1rem; letter-spacing: -0.015em; }
-.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem 2.5rem; }
+.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.8rem 2.5rem; }
 .others a { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
 .others p { color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 
