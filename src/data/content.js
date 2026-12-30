@@ -132,10 +132,10 @@ export const experience = [
 ];
 
 export const otherProjects = [
-  { name: 'LiteVec', url: 'https://github.com/abishek-ctrl/litevec', description: 'A small local vector database built on FAISS.' },
-  { name: 'PII Masker', url: 'https://github.com/abishek-ctrl/PII-Masker', description: 'Finds and redacts personal details in PDF and Word files.' },
-  { name: 'Read-Viz', url: 'https://github.com/abishek-ctrl/read-viz', description: 'Turns a research paper into a graph of its sections, images and tables.' },
-  { name: 'Agentic RAG', url: 'https://github.com/abishek-ctrl/Agentic-RAG-Thru-Langgraph', description: 'Chat with an uploaded PDF, built with LangGraph.' },
-  { name: 'Hiring Scout', url: 'https://github.com/abishek-ctrl/hiring-scout', description: 'A chatbot that runs first-round screening for technical candidates.' },
-  { name: 'Lung cancer detection', url: 'https://github.com/abishek-ctrl/Lung-Cancer-Detection-Thru-ML', description: 'Compares several classifiers for detecting lung cancer.' },
+  { name: 'LiteVec', url: 'https://github.com/abishek-ctrl/litevec', description: 'A small vector database I wrote to learn how they work inside. It adds metadata filters, deletes, saving to disk and a command line on top of FAISS.' },
+  { name: 'PII Masker', url: 'https://github.com/abishek-ctrl/PII-Masker', description: 'Upload a PDF or Word file and get it back with the personal details blacked out. A DistilBERT model finds them.' },
+  { name: 'Read-Viz', url: 'https://github.com/abishek-ctrl/read-viz', description: 'Turns a research paper into a graph you can click through, with a summary, images and tables for each section.' },
+  { name: 'Agentic RAG', url: 'https://github.com/abishek-ctrl/Agentic-RAG-Thru-Langgraph', description: 'Ask questions across your PDF and Word files. Harder questions are split into smaller ones, answered one by one, then combined.' },
+  { name: 'Hiring Scout', url: 'https://github.com/abishek-ctrl/hiring-scout', description: "A chatbot for first-round tech interviews. It asks 3 to 5 questions based on the candidate's own stack, then writes up an evaluation." },
+  { name: 'Lung cancer detection', url: 'https://github.com/abishek-ctrl/Lung-Cancer-Detection-Thru-ML', description: 'Predicts lung cancer risk from 15 survey answers. I compared eight models and put one behind a small web form.' },
 ];
